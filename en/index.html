@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartoncini Allegri - Free cartoons, games and colouring pages</title>
+<link rel="canonical" href="https://cartoncini-allegri.github.io/en/">
+<meta name="description" content="Short cartoons for little children, twelve online games and free colouring pages with Calzino, Bip and Bop, Nuvolo and their friends.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Cartoncini Allegri - Free cartoons, games and colouring pages">
+<meta property="og:description" content="Short cartoons for little children, twelve online games and free colouring pages with Calzino, Bip and Bop, Nuvolo and their friends.">
+<meta property="og:url" content="https://cartoncini-allegri.github.io/en/">
+<meta property="og:image" content="https://cartoncini-allegri.github.io/video/copertina.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "Cartoncini Allegri",
+   "url": "https://cartoncini-allegri.github.io/en/",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "Organization",
+   "name": "Cartoncini Allegri",
+   "url": "https://cartoncini-allegri.github.io/",
+   "logo": "https://cartoncini-allegri.github.io/video/copertina.jpg",
+   "sameAs": [
+    "https://www.youtube.com/@CartonciniAllegri"
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Nuvolo and the snoring thunderstorm",
+   "description": "Nuvolo meets a sleeping storm cloud that snores very loudly.",
+   "thumbnailUrl": "https://cartoncini-allegri.github.io/video/temporale-che-russa.jpg",
+   "uploadDate": "2026-12-29T08:00:00+01:00",
+   "duration": "PT2M59S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/Pm4T2eESVsw",
+   "inLanguage": "en",
+   "isFamilyFriendly": true
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Bip and Bop and the ice cream that never melts",
+   "description": "Bip and Bop, the robot cooks, make a very special ice cream that never melts.",
+   "thumbnailUrl": "https://cartoncini-allegri.github.io/video/gelato-che-non-si-scioglie.jpg",
+   "uploadDate": "2026-12-28T21:00:00+01:00",
+   "duration": "PT2M58S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/6Wta9NdJdx0",
+   "inLanguage": "en",
+   "isFamilyFriendly": true
+  }
+ ]
+}
+</script>
+<style>
+  :root { color-scheme:light; --ink:#332442; --sun:#ffd94a; --pink:#ffb3c6; --green:#7bd88f; --prato:#7fcf68; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; font-size:1.06rem; line-height:1.45; color:var(--ink); background:#e6f6d3; }
+  svg { display:block; }
+  h1,h2,h3 { line-height:1.15; text-wrap:balance; }
+  a { color:inherit; }
+  a:focus-visible { outline:4px solid #3f7fe0; outline-offset:3px; }
+
+  .cielo { position:relative; overflow:hidden; background:linear-gradient(#7cc4ff,#d3efff 78%); padding-top:clamp(20px,3vw,40px); }
+  .cielo h1 { position:relative; z-index:2; margin:0; text-align:center; font-size:clamp(2.5rem,7vw,5.2rem); font-weight:900; letter-spacing:.01em; color:var(--sun); -webkit-text-stroke:.16em var(--ink); paint-order:stroke fill; }
+  .sub { position:relative; z-index:2; margin:10px auto 0; padding:0 18px; max-width:32em; text-wrap:balance; text-align:center; font-size:clamp(1.08rem,1.7vw,1.4rem); font-weight:bold; }
+  .nubi { position:absolute; inset:0; width:100%; height:100%; }
+  .colline { position:absolute; left:0; bottom:0; width:100%; height:58%; }
+  .volo { position:absolute; z-index:1; }
+  .volo.nuv { left:5%; top:16%; width:clamp(80px,15vw,250px); }
+  .volo.sol { right:5%; top:9%; width:clamp(60px,10vw,165px); }
+  .cast { --k:min(.92px,.084vw); position:relative; z-index:2; display:flex; justify-content:center; align-items:flex-end; gap:calc(18*var(--k)); margin-top:clamp(18px,2.5vw,34px); padding-bottom:clamp(16px,2.4vw,34px); }
+  .cast svg { width:calc(var(--w)*var(--k)); height:auto; flex:none; transform-origin:50% 100%; }
+  .fiori svg { position:absolute; z-index:2; bottom:var(--b); left:var(--x); width:clamp(14px,1.7vw,28px); color:var(--c); }
+
+  main { max-width:1280px; margin:0 auto; padding:clamp(22px,3vw,44px) clamp(16px,3vw,32px) 48px; }
+  .griglia { display:grid; gap:clamp(18px,2vw,28px); grid-template-columns:repeat(3,1fr); }
+  .card { display:flex; flex-direction:column; background:#fff; border:4px solid var(--ink); border-radius:26px; overflow:hidden; }
+  .card > svg { width:100%; aspect-ratio:400/230; border-bottom:4px solid var(--ink); }
+  .testo { display:flex; flex-direction:column; flex:1; padding:20px 22px 24px; }
+  .testo h2 { margin:0 0 8px; font-size:1.45rem; }
+  .testo p { margin:0 0 18px; }
+  .btn { display:block; margin-top:auto; padding:15px 16px; border:3px solid var(--ink); border-radius:16px; text-align:center; text-decoration:none; font-weight:bold; font-size:1.15rem; }
+  .btn.pdf { background:var(--sun); } .btn.gioco { background:var(--green); } .btn.yt { background:var(--pink); } .btn.tg { background:#dcebfb; }
+
+  .titolo { margin:clamp(34px,4vw,60px) 0 18px; text-align:center; font-size:clamp(1.6rem,3vw,2.3rem); }
+  .amici { display:grid; gap:clamp(12px,1.6vw,22px); grid-template-columns:repeat(4,1fr); }
+  .amico { display:flex; flex-direction:column; align-items:center; padding:20px 14px; border-radius:26px; background:var(--c); text-align:center; text-decoration:none; }
+  .amico .pic { display:flex; align-items:flex-end; justify-content:center; height:150px; gap:4px; }
+  .amico .pic svg { height:100%; width:auto; max-width:100%; }
+  .amico h3 { margin:14px 0 4px; font-size:1.3rem; }
+  .amico p { margin:0 0 12px; }
+  .amico span { margin-top:auto; font-weight:bold; text-decoration:underline; text-underline-offset:3px; }
+  @media (hover:hover) { .btn:hover { filter:brightness(1.05); } .amico:hover .pic svg { transform:translateY(-6px) rotate(-3deg); } .amico .pic svg { transition:transform .2s; } }
+
+  .cartoni { display:grid; gap:clamp(14px,1.6vw,22px); grid-template-columns:repeat(6,1fr); }
+  .cartone h3 { margin:10px 2px 0; font-size:1.05rem; text-align:center; }
+  .schermo { position:relative; display:block; aspect-ratio:9/16; overflow:hidden; border:4px solid var(--ink); border-radius:22px; background:var(--ink); }
+  .schermo img { display:block; width:100%; height:100%; border:0; object-fit:cover; }
+  .play { position:absolute; left:50%; bottom:14px; width:64px; height:48px; margin-left:-32px; }
+  .cinema { width:min(92vw,calc((100dvh - 110px)*9/16)); max-width:none; max-height:none; padding:0; border:0; background:none; }
+  .cinema::backdrop { background:rgba(51,36,66,.85); }
+  .cinema iframe { display:block; width:100%; aspect-ratio:9/16; border:4px solid var(--ink); border-radius:22px; background:#000; }
+  .cinema button { width:100%; margin:0 0 10px; font:inherit; font-weight:bold; color:var(--ink); background:var(--sun); cursor:pointer; }
+  .canale { max-width:420px; margin:22px auto 0; }
+  @media (max-width:900px) { .cartoni { grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:640px) { .cartoni { grid-template-columns:1fr 1fr; } }
+
+  /* film */
+  .film { display:grid; grid-template-columns:1.25fr 1fr; background:#fff; border:4px solid var(--ink); border-radius:26px; overflow:hidden; }
+  .film > svg { width:100%; height:100%; min-height:300px; border-right:4px solid var(--ink); }
+  .film .testo { padding:clamp(20px,2.6vw,36px); justify-content:center; }
+  .film h3 { margin:0 0 10px; font-size:clamp(1.5rem,2.6vw,2.1rem); }
+  .film .btn { margin-top:0; }
+  .film .uscita { padding:14px 18px; border-radius:16px; background:#ffe9a8; }
+  .uscita b, .uscita span { display:block; }
+  .uscita b { font-size:1.15rem; }
+  .capitoli { display:grid; gap:clamp(14px,1.6vw,22px); grid-template-columns:repeat(3,1fr); margin-top:clamp(18px,2vw,28px); }
+  .schermo.largo { aspect-ratio:16/9; }
+  .cinema.largo { width:min(94vw,calc((100dvh - 110px)*16/9)); }
+  .cinema.largo iframe { aspect-ratio:16/9; }
+  @media (max-width:900px) { .film { grid-template-columns:1fr; } .film > svg { height:auto; min-height:0; border-right:0; border-bottom:4px solid var(--ink); } .capitoli { grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px) { .capitoli { grid-template-columns:1fr; } }
+  /* fine film */
+
+  .genitori { margin-top:clamp(34px,4vw,60px); padding:clamp(20px,2.5vw,34px); border-radius:26px; background:#fffdf3; }
+  .genitori > h2 { margin:0 0 18px; font-size:1.45rem; }
+  .due { display:grid; gap:28px; grid-template-columns:1fr 1fr; }
+  .due > div { display:flex; flex-direction:column; }
+  .due h3 { margin:0 0 6px; font-size:1.2rem; }
+  .due p { margin:0 0 16px; }
+  .sito { margin:16px 0 0; }
+  footer { margin-top:28px; font-size:.9rem; line-height:1.5; }
+
+  @media (max-width:900px) { .fiori { display:none; } .sub { max-width:24em; text-wrap:balance; } .griglia { grid-template-columns:1fr; max-width:560px; margin:0 auto; } .amici { grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px) {
+    .due { grid-template-columns:1fr; }
+    .cielo { padding-top:84px; }
+    .volo.nuv { top:12px; left:16px; } .volo.sol { top:12px; right:22px; }
+    .amico { padding:16px 8px; } .amico .pic { height:104px; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .nuv { animation:vola 6s ease-in-out infinite alternate; }
+    .cast svg { animation:dondola 2.6s ease-in-out infinite alternate; }
+    .cast svg:nth-child(even) { animation-delay:-1.3s; }
+  }
+  @keyframes vola { to { transform:translate(18px,12px); } }
+  @keyframes dondola { from { transform:rotate(-2.5deg); } to { transform:rotate(2.5deg); } }
+  .audio { margin:-6px 0 18px; text-align:center; }
+</style>
+<link rel="alternate" hreflang="it" href="https://cartoncini-allegri.github.io/">
+<link rel="alternate" hreflang="en" href="https://cartoncini-allegri.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://cartoncini-allegri.github.io/">
+<style class="lingua-css">.lingua{position:absolute;z-index:4;display:flex;border:3px solid #332442;border-radius:99px;overflow:hidden;background:#fff;font:bold 1rem "Trebuchet MS",sans-serif}.lingua>*{padding:6px 13px;color:#332442;text-decoration:none}.lingua b{background:#ffd94a}@media(max-width:700px){.hero h1{padding-top:52px!important}}</style>
+</head>
+<body>
+<nav class="lingua" aria-label="Lingua / Language" style="top:10px;right:10px"><a href="/" lang="it">IT</a><b>EN</b></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="calzino" viewBox="-66 -240 246 276"><clipPath id="c1"><path d="M-50-230H50V-70C50-70 120-90 155-50C185-15 160 25 110 25H-30C-70 25-50 5-50-20z"/></clipPath><path d="M-50-230H50V-70C50-70 120-90 155-50C185-15 160 25 110 25H-30C-70 25-50 5-50-20z" fill="#ffdb59"/><g clip-path="url(#c1)"><g fill="#ed4554" stroke="#332442" stroke-width="2"><path d="M-60-116H60v20H-60zM-60-52H60v22H-60z"/></g><path fill="#ed4554" stroke="#332442" stroke-width="2" d="M-60-232H60v38H-60z"/></g><path d="M105.0 -45.0L110.6 -31.6L125.0 -30.5L114.0 -21.1L117.3 -7.0L105.0 -14.5L92.7 -7.0L96.0 -21.1L85.0 -30.5L99.4 -31.6z" fill="#ff8fb1" stroke="#332442" stroke-width="2.5" stroke-linejoin="round"/><path d="M-50-230H50V-70C50-70 120-90 155-50C185-15 160 25 110 25H-30C-70 25-50 5-50-20z" fill="none" stroke="#332442" stroke-width="6" stroke-linejoin="round"/><circle cx="-19" cy="-165" r="15" fill="#fff" stroke="#332442" stroke-width="3"/><circle cx="-19" cy="-164" r="7.5" fill="#332442"/><circle cx="-16" cy="-168" r="2.5500000000000003" fill="#fff"/><circle cx="19" cy="-165" r="15" fill="#fff" stroke="#332442" stroke-width="3"/><circle cx="19" cy="-164" r="7.5" fill="#332442"/><circle cx="22" cy="-168" r="2.5500000000000003" fill="#fff"/><path d="M-11 -136h22a11 11 0 0 1 -22 0z" fill="#8f2036" stroke="#332442" stroke-width="3" stroke-linejoin="round"/><g fill="#ffb3c8"><ellipse cx="-36" cy="-140" rx="8" ry="5"/><ellipse cx="36" cy="-140" rx="8" ry="5"/></g></symbol>
+<symbol id="gemello" viewBox="-66 -240 246 276"><clipPath id="c2"><path d="M-50-230H50V-70C50-70 120-90 155-50C185-15 160 25 110 25H-30C-70 25-50 5-50-20z"/></clipPath><path d="M-50-230H50V-70C50-70 120-90 155-50C185-15 160 25 110 25H-30C-70 25-50 5-50-20z" fill="#8ce0f2"/><g clip-path="url(#c2)"><g fill="#40b366" stroke="#332442" stroke-width="2"><path d="M-60-116H60v20H-60zM-60-52H60v22H-60z"/></g><path fill="#40b366" stroke="#332442" stroke-width="2" d="M-60-232H60v38H-60z"/></g><path d="M105.0 -45.0L110.6 -31.6L125.0 -30.5L114.0 -21.1L117.3 -7.0L105.0 -14.5L92.7 -7.0L96.0 -21.1L85.0 -30.5L99.4 -31.6z" fill="#ff8fb1" stroke="#332442" stroke-width="2.5" stroke-linejoin="round"/><path d="M-50-230H50V-70C50-70 120-90 155-50C185-15 160 25 110 25H-30C-70 25-50 5-50-20z" fill="none" stroke="#332442" stroke-width="6" stroke-linejoin="round"/><circle cx="-19" cy="-165" r="15" fill="#fff" stroke="#332442" stroke-width="3"/><circle cx="-19" cy="-164" r="7.5" fill="#332442"/><circle cx="-16" cy="-168" r="2.5500000000000003" fill="#fff"/><circle cx="19" cy="-165" r="15" fill="#fff" stroke="#332442" stroke-width="3"/><circle cx="19" cy="-164" r="7.5" fill="#332442"/><circle cx="22" cy="-168" r="2.5500000000000003" fill="#fff"/><path d="M-11 -136q11 14.3 22 0" fill="none" stroke="#332442" stroke-width="4" stroke-linecap="round"/><g fill="#ffb3c8"><ellipse cx="-36" cy="-140" rx="8" ry="5"/><ellipse cx="36" cy="-140" rx="8" ry="5"/></g></symbol>
+<symbol id="calzino-bianco" viewBox="-66 -240 246 276"><clipPath id="c3"><path d="M-50-230H50V-70C50-70 120-90 155-50C185-15 160 25 110 25H-30C-70 25-50 5-50-20z"/></clipPath><path d="M-50-230H50V-70C50-70 120-90 155-50C185-15 160 25 110 25H-30C-70 25-50 5-50-20z" fill="#fff"/><g clip-path="url(#c3)"><g fill="#fff" stroke="#332442" stroke-width="2"><path d="M-60-116H60v20H-60zM-60-52H60v22H-60z"/></g><path fill="#fff" stroke="#332442" stroke-width="2" d="M-60-232H60v38H-60z"/></g><path d="M105.0 -45.0L110.6 -31.6L125.0 -30.5L114.0 -21.1L117.3 -7.0L105.0 -14.5L92.7 -7.0L96.0 -21.1L85.0 -30.5L99.4 -31.6z" fill="#fff" stroke="#332442" stroke-width="2.5" stroke-linejoin="round"/><path d="M-50-230H50V-70C50-70 120-90 155-50C185-15 160 25 110 25H-30C-70 25-50 5-50-20z" fill="none" stroke="#332442" stroke-width="6" stroke-linejoin="round"/><circle cx="-19" cy="-165" r="15" fill="#fff" stroke="#332442" stroke-width="3"/><circle cx="-19" cy="-164" r="7.5" fill="#332442"/><circle cx="-16" cy="-168" r="2.5500000000000003" fill="#fff"/><circle cx="19" cy="-165" r="15" fill="#fff" stroke="#332442" stroke-width="3"/><circle cx="19" cy="-164" r="7.5" fill="#332442"/><circle cx="22" cy="-168" r="2.5500000000000003" fill="#fff"/><path d="M-11 -136q11 14.3 22 0" fill="none" stroke="#332442" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="bip" viewBox="-104 -344 208 350"><path d="M-57-103q-32 0-25-52M57-103q32 0 25-52" fill="none" stroke="#332442" stroke-width="9"/><g fill="#ffe08a" stroke="#332442" stroke-width="6" stroke-linejoin="round"><circle cx="-82" cy="-165" r="11"/><circle cx="82" cy="-165" r="11"/></g><g fill="#8a93a8" stroke="#332442" stroke-width="6" stroke-linejoin="round"><rect x="-38" y="-28" width="22" height="28" rx="7"/><rect x="16" y="-28" width="22" height="28" rx="7"/></g><rect x="-57" y="-140" width="114" height="118" rx="22" fill="#a9c4f5" stroke="#332442" stroke-width="6" stroke-linejoin="round"/><rect x="-32" y="-112" width="64" height="44" rx="10" fill="#fff6d8" stroke="#332442" stroke-width="4"/><path d="M0-78l-14-13a8 8 0 0 1 14-9a8 8 0 0 1 14 9z" fill="#ed4554" stroke="#332442" stroke-width="2.5"/><rect x="-54" y="-244" width="108" height="92" rx="26" fill="#a9c4f5" stroke="#332442" stroke-width="6" stroke-linejoin="round"/><g fill="#fff"><g stroke="#332442" stroke-width="6" stroke-linejoin="round"><circle cx="-20" cy="-296" r="23"/><circle cx="33" cy="-288" r="24"/><circle cx="10" cy="-309" r="28"/><path d="M-29-285l-4 32 66 9 7-34z"/></g><path d="M-29-300h60l8 22-7 31-60-9z"/></g><circle cx="-22" cy="-204" r="16" fill="#fff" stroke="#332442" stroke-width="3.2"/><circle cx="-22" cy="-203" r="8" fill="#332442"/><circle cx="-18.8" cy="-207.2" r="2.72" fill="#fff"/><circle cx="22" cy="-204" r="16" fill="#fff" stroke="#332442" stroke-width="3.2"/><circle cx="22" cy="-203" r="8" fill="#332442"/><circle cx="25.2" cy="-207.2" r="2.72" fill="#fff"/><path d="M-12 -178h24a12 12 0 0 1 -24 0z" fill="#8f2036" stroke="#332442" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="bop" viewBox="-104 -344 208 350"><path d="M-57-103q-32 0-25-52M57-103q32 0 25-52" fill="none" stroke="#332442" stroke-width="9"/><g fill="#ffe08a" stroke="#332442" stroke-width="6" stroke-linejoin="round"><circle cx="-82" cy="-165" r="11"/><circle cx="82" cy="-165" r="11"/></g><g fill="#8a93a8" stroke="#332442" stroke-width="6" stroke-linejoin="round"><rect x="-38" y="-28" width="22" height="28" rx="7"/><rect x="16" y="-28" width="22" height="28" rx="7"/></g><rect x="-57" y="-140" width="114" height="118" rx="22" fill="#f9ae58" stroke="#332442" stroke-width="6" stroke-linejoin="round"/><rect x="-32" y="-112" width="64" height="44" rx="10" fill="#fff6d8" stroke="#332442" stroke-width="4"/><path d="M0-78l-14-13a8 8 0 0 1 14-9a8 8 0 0 1 14 9z" fill="#ed4554" stroke="#332442" stroke-width="2.5"/><rect x="-54" y="-244" width="108" height="92" rx="26" fill="#f9ae58" stroke="#332442" stroke-width="6" stroke-linejoin="round"/><g fill="#fff"><g stroke="#332442" stroke-width="6" stroke-linejoin="round"><circle cx="-20" cy="-296" r="23"/><circle cx="33" cy="-288" r="24"/><circle cx="10" cy="-309" r="28"/><path d="M-29-285l-4 32 66 9 7-34z"/></g><path d="M-29-300h60l8 22-7 31-60-9z"/></g><circle cx="-22" cy="-204" r="16" fill="#fff" stroke="#332442" stroke-width="3.2"/><circle cx="-22" cy="-203" r="8" fill="#332442"/><circle cx="-18.8" cy="-207.2" r="2.72" fill="#fff"/><circle cx="22" cy="-204" r="16" fill="#fff" stroke="#332442" stroke-width="3.2"/><circle cx="22" cy="-203" r="8" fill="#332442"/><circle cx="25.2" cy="-207.2" r="2.72" fill="#fff"/><path d="M-12 -178h24a12 12 0 0 1 -24 0z" fill="#8f2036" stroke="#332442" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="nuvolo" viewBox="-142 -110 290 212"><g fill="#eef3ff"><g stroke="#332442" stroke-width="11"><circle cx="-27" cy="-30" r="71"/><circle cx="43" cy="-20" r="65"/><circle cx="-80" cy="15" r="54"/><circle cx="86" cy="18" r="53"/><circle cx="0" cy="33" r="60"/></g><circle cx="-27" cy="-30" r="71"/><circle cx="43" cy="-20" r="65"/><circle cx="-80" cy="15" r="54"/><circle cx="86" cy="18" r="53"/><circle cx="0" cy="33" r="60"/></g><g fill="#ffb3c6"><circle cx="-52" cy="24" r="10"/><circle cx="50" cy="24" r="10"/></g><circle cx="-25" cy="0" r="15" fill="#fff" stroke="#332442" stroke-width="3"/><circle cx="-25" cy="1" r="7.5" fill="#332442"/><circle cx="-22" cy="-3" r="2.5500000000000003" fill="#fff"/><circle cx="24" cy="0" r="15" fill="#fff" stroke="#332442" stroke-width="3"/><circle cx="24" cy="1" r="7.5" fill="#332442"/><circle cx="27" cy="-3" r="2.5500000000000003" fill="#fff"/><path d="M-13 30h26a13 13 0 0 1 -26 0z" fill="#8f2036" stroke="#332442" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="biscotto" viewBox="-84 -334 168 340"><g fill="#d9a05b" stroke="#332442" stroke-width="6"><circle cx="-57" cy="-160" r="17"/><circle cx="57" cy="-160" r="17"/><rect x="-49" y="-100" width="38" height="100" rx="18"/><rect x="11" y="-100" width="38" height="100" rx="18"/></g><rect x="-57" y="-222" width="114" height="146" rx="30" fill="#d9a05b" stroke="#332442" stroke-width="6"/><circle cx="0" cy="-269" r="57" fill="#d9a05b" stroke="#332442" stroke-width="6"/><path d="M-38-94q10-12 19 0t19 0 19 0 19 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-190" r="9" fill="#ff8fb1" stroke="#332442" stroke-width="3"/><circle cx="0" cy="-156" r="9" fill="#8fd0ff" stroke="#332442" stroke-width="3"/><circle cx="0" cy="-122" r="9" fill="#7fd069" stroke="#332442" stroke-width="3"/><circle cx="-20" cy="-276" r="14" fill="#fff" stroke="#332442" stroke-width="2.8"/><circle cx="-20" cy="-275" r="7" fill="#332442"/><circle cx="-17.2" cy="-278.8" r="2.3800000000000003" fill="#fff"/><circle cx="20" cy="-276" r="14" fill="#fff" stroke="#332442" stroke-width="2.8"/><circle cx="20" cy="-275" r="7" fill="#332442"/><circle cx="22.8" cy="-278.8" r="2.3800000000000003" fill="#fff"/><path d="M-14 -248h28a14 14 0 0 1 -28 0z" fill="#8f2036" stroke="#332442" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="sole" viewBox="-94 -94 188 188"><g fill="#ffb52e" stroke="#332442" stroke-width="5" stroke-linejoin="round"><path transform="rotate(0)" d="M-12-62L0-88 12-62z"/><path transform="rotate(36)" d="M-12-62L0-88 12-62z"/><path transform="rotate(72)" d="M-12-62L0-88 12-62z"/><path transform="rotate(108)" d="M-12-62L0-88 12-62z"/><path transform="rotate(144)" d="M-12-62L0-88 12-62z"/><path transform="rotate(180)" d="M-12-62L0-88 12-62z"/><path transform="rotate(216)" d="M-12-62L0-88 12-62z"/><path transform="rotate(252)" d="M-12-62L0-88 12-62z"/><path transform="rotate(288)" d="M-12-62L0-88 12-62z"/><path transform="rotate(324)" d="M-12-62L0-88 12-62z"/></g><circle r="56" fill="#ffdb59" stroke="#332442" stroke-width="6"/><circle cx="-19" cy="-8" r="12" fill="#fff" stroke="#332442" stroke-width="2.4"/><circle cx="-19" cy="-7" r="6" fill="#332442"/><circle cx="-16.6" cy="-10.4" r="2.04" fill="#fff"/><circle cx="19" cy="-8" r="12" fill="#fff" stroke="#332442" stroke-width="2.4"/><circle cx="19" cy="-7" r="6" fill="#332442"/><circle cx="21.4" cy="-10.4" r="2.04" fill="#fff"/><path d="M-13 14h26a13 13 0 0 1 -26 0z" fill="#8f2036" stroke="#332442" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="fiore" viewBox="-16 -16 32 44"><path d="M0 4v23" stroke="#3f9a3c" stroke-width="4" stroke-linecap="round"/><g fill="currentColor"><circle cx="0" cy="-8" r="6.500" transform="rotate(0)"/><circle cx="0" cy="-8" r="6.500" transform="rotate(72)"/><circle cx="0" cy="-8" r="6.500" transform="rotate(144)"/><circle cx="0" cy="-8" r="6.500" transform="rotate(216)"/><circle cx="0" cy="-8" r="6.500" transform="rotate(288)"/></g><circle r="5" fill="#ffd94a"/></symbol></svg>
+<header class="cielo">
+  <svg class="nubi" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(420 170) scale(1.5)" fill="#fff" opacity="0.75"><circle cx="-24" cy="4" r="18"/><circle cx="0" cy="-6" r="25"/><circle cx="26" cy="4" r="18"/><rect x="-40" y="2" width="82" height="20" rx="10"/></g><g transform="translate(1190 150) scale(1.2)" fill="#fff" opacity="0.7"><circle cx="-24" cy="4" r="18"/><circle cx="0" cy="-6" r="25"/><circle cx="26" cy="4" r="18"/><rect x="-40" y="2" width="82" height="20" rx="10"/></g><g transform="translate(80 330) scale(1.4)" fill="#fff" opacity="0.7"><circle cx="-24" cy="4" r="18"/><circle cx="0" cy="-6" r="25"/><circle cx="26" cy="4" r="18"/><rect x="-40" y="2" width="82" height="20" rx="10"/></g><g transform="translate(1500 300) scale(1.6)" fill="#fff" opacity="0.7"><circle cx="-24" cy="4" r="18"/><circle cx="0" cy="-6" r="25"/><circle cx="26" cy="4" r="18"/><rect x="-40" y="2" width="82" height="20" rx="10"/></g></svg>
+  <svg class="colline" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130Q260 0 620 110T1200 80T1600 100V300H0z" fill="#a5e08d"/><path d="M0 200Q400 110 800 180T1600 170V300H0z" fill="#7fcf68"/></svg>
+  <svg class="volo nuv" style="--w:290" viewBox="0 0 290 212" aria-hidden="true"><use href="#nuvolo" width="290" height="212"/></svg>
+  <svg class="volo sol" style="--w:188" viewBox="0 0 188 188" aria-hidden="true"><use href="#sole" width="188" height="188"/></svg>
+  <h1>Cartoncini Allegri</h1>
+  <p class="sub">Free cartoons, games and colouring pages with Calzino, Bip and Bop and all their friends!</p>
+  <div class="cast"><svg class="" style="--w:246" viewBox="0 0 246 276" aria-hidden="true"><use href="#gemello" width="246" height="276"/></svg><svg class="" style="--w:246" viewBox="0 0 246 276" aria-hidden="true"><use href="#calzino" width="246" height="276"/></svg><svg class="" style="--w:168" viewBox="0 0 168 340" aria-hidden="true"><use href="#biscotto" width="168" height="340"/></svg><svg class="" style="--w:208" viewBox="0 0 208 350" aria-hidden="true"><use href="#bip" width="208" height="350"/></svg><svg class="" style="--w:208" viewBox="0 0 208 350" aria-hidden="true"><use href="#bop" width="208" height="350"/></svg></div>
+  <div class="fiori"><svg style="--x:3%;--b:20%;--c:#ff8fb1" viewBox="0 0 32 44" aria-hidden="true"><use href="#fiore" width="32" height="44"/></svg><svg style="--x:8%;--b:7%;--c:#fff" viewBox="0 0 32 44" aria-hidden="true"><use href="#fiore" width="32" height="44"/></svg><svg style="--x:14%;--b:14%;--c:#c79bff" viewBox="0 0 32 44" aria-hidden="true"><use href="#fiore" width="32" height="44"/></svg><svg style="--x:86%;--b:14%;--c:#fff" viewBox="0 0 32 44" aria-hidden="true"><use href="#fiore" width="32" height="44"/></svg><svg style="--x:91%;--b:6%;--c:#ff8fb1" viewBox="0 0 32 44" aria-hidden="true"><use href="#fiore" width="32" height="44"/></svg><svg style="--x:96%;--b:19%;--c:#ff9a3d" viewBox="0 0 32 44" aria-hidden="true"><use href="#fiore" width="32" height="44"/></svg></div>
+</header>
+<main>
+  <div class="griglia">
+  <section class="card">
+    <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#ffe28a"/><rect x="70" y="16" width="260" height="230" rx="8" fill="#fff" stroke="#332442" stroke-width="4" transform="rotate(-3 200 120)"/><clipPath id="meta"><path d="M90 0H232L196 230H90z"/></clipPath><use href="#calzino-bianco" x="110" y="30" width="166" height="186" /><g clip-path="url(#meta)"><use href="#calzino" x="110" y="30" width="166" height="186" /></g><g transform="translate(296 92) rotate(-128)" stroke="#332442" stroke-width="3.500" stroke-linejoin="round"><path d="M-9-14L0-36 9-14z" fill="#ffe9c9"/><path d="M-3.500-27.500L0-36l3.500 8.500z" fill="#ed4554"/><rect x="-9" y="-14" width="18" height="70" rx="3" fill="#ed4554"/></g><g transform="translate(38 150) rotate(-14)" stroke="#332442" stroke-width="3.500" stroke-linejoin="round"><path d="M-9-14L0-36 9-14z" fill="#ffe9c9"/><path d="M-3.500-27.500L0-36l3.500 8.500z" fill="#40b366"/><rect x="-9" y="-14" width="18" height="70" rx="3" fill="#40b366"/></g><g transform="translate(364 164) rotate(16)" stroke="#332442" stroke-width="3.500" stroke-linejoin="round"><path d="M-9-14L0-36 9-14z" fill="#ffe9c9"/><path d="M-3.500-27.500L0-36l3.500 8.500z" fill="#3f7fe0"/><rect x="-9" y="-14" width="18" height="70" rx="3" fill="#3f7fe0"/></g></svg>
+    <div class="testo">
+      <h2>Download the colouring pages</h2>
+      <p>An 11 page PDF to print: Calzino, Bip and Bop, Nuvolo and many more characters to colour any way you like.</p>
+      <a class="btn pdf" href="/en/coloring-pages.pdf">Download the free PDF</a>
+    </div>
+  </section>
+  <section class="card">
+    <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#9bd8ff"/><g transform="translate(66 50) scale(0.9)" fill="#fff" opacity="0.9"><circle cx="-24" cy="4" r="18"/><circle cx="0" cy="-6" r="25"/><circle cx="26" cy="4" r="18"/><rect x="-40" y="2" width="82" height="20" rx="10"/></g><g transform="translate(330 40) scale(0.7)" fill="#fff" opacity="0.9"><circle cx="-24" cy="4" r="18"/><circle cx="0" cy="-6" r="25"/><circle cx="26" cy="4" r="18"/><rect x="-40" y="2" width="82" height="20" rx="10"/></g><path d="M0 176q90-40 200-10t200-12v80H0z" fill="#7fcf68"/><path d="M0 200q120-22 400 0v30H0z" fill="#62b850"/><path d="M52 176Q130 10 262 60" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 16"/><use href="#calzino" x="118" y="22" width="118" height="132" transform="rotate(-10 180 90)"/><use href="#biscotto" x="298" y="96" width="58" height="118" /><path d="M70.0 97.0L74.0 106.5L84.3 107.4L76.4 114.1L78.8 124.1L70.0 118.8L61.2 124.1L63.6 114.1L55.7 107.4L66.0 106.5z" fill="#ffd94a" stroke="#332442" stroke-width="3" stroke-linejoin="round"/><path d="M262.0 31.0L266.5 41.8L278.2 42.7L269.3 50.4L272.0 61.8L262.0 55.6L252.0 61.8L254.7 50.4L245.8 42.7L257.5 41.8z" fill="#ffd94a" stroke="#332442" stroke-width="3" stroke-linejoin="round"/><path d="M360.0 62.0L363.2 69.6L371.4 70.3L365.1 75.7L367.1 83.7L360.0 79.4L352.9 83.7L354.9 75.7L348.6 70.3L356.8 69.6z" fill="#ffd94a" stroke="#332442" stroke-width="3" stroke-linejoin="round"/><g stroke="#332442" stroke-width="4" stroke-linejoin="round"><path d="M160 178h64l-8 38h-48z" fill="#c98b52"/><path d="M164 196h56" stroke-width="3"/></g></svg>
+    <div class="testo">
+      <h2>Play with the characters</h2>
+      <p>Twelve free games with Calzino, Bip and Bop, Nuvolo and the Cookie, on phone or computer.</p>
+      <a class="btn gioco" href="/en/giochi/">Play with the characters</a>
+    </div>
+  </section>
+  <section class="card">
+    <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#ffe9c4"/><path d="M0 40H400M0 90H400M0 140H400M50 0V190M100 0V190M150 0V190M200 0V190M250 0V190M300 0V190M350 0V190" stroke="#fff6e2" stroke-width="3"/><rect y="186" width="400" height="44" fill="#c4814f"/><path d="M0 186H400" stroke="#332442" stroke-width="4"/><use href="#bip" x="24" y="22" width="114" height="192" /><use href="#bop" x="262" y="22" width="114" height="192" /><rect x="146" y="70" width="108" height="78" rx="22" fill="#ff5d7d" stroke="#332442" stroke-width="5"/><path d="M186 90v38l32-19z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+    <div class="testo">
+      <h2>Watch the cartoons</h2>
+      <p>Short episodes for children with original characters. In the player, choose English: ⚙ → Audio track.</p>
+      <a class="btn yt" href="https://www.youtube.com/@CartonciniAllegri">Go to the YouTube channel</a>
+    </div>
+  </section>
+  </div>
+
+  <!-- film -->
+  <h2 class="titolo" id="film">The film in chapters</h2>
+  <section class="film">
+    <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cf" x2="0" y2="1"><stop stop-color="#7cc4ff"/><stop offset="1" stop-color="#e3f5ff"/></linearGradient></defs><rect width="640" height="400" fill="url(#cf)"/><g fill="#fff" opacity=".8"><path d="M40 90a22 22 0 0 1 40-10a18 18 0 0 1 32 12a14 14 0 0 1-4 27H46a15 15 0 0 1-6-29z"/><path d="M530 60a20 20 0 0 1 36-8a16 16 0 0 1 28 10a13 13 0 0 1-3 25h-56a14 14 0 0 1-5-27z"/></g><g fill="none" stroke-width="15.5"><path d="M70 330A250 250 0 0 1 570 330" stroke="#ff5d6c"/><path d="M85 330A235 235 0 0 1 555 330" stroke="#ff9f43"/><path d="M100 330A220 220 0 0 1 540 330" stroke="#ffd94a"/><path d="M115 330A205 205 0 0 1 525 330" stroke="#6fd07c"/><path d="M130 330A190 190 0 0 1 510 330" stroke="#6fd3f7"/><path d="M145 330A175 175 0 0 1 495 330" stroke="#4f86f0"/><path d="M160 330A160 160 0 0 1 480 330" stroke="#a06be0"/><path d="M62.5 330A257.5 257.5 0 0 1 577.5 330M167.5 330A152.5 152.5 0 0 1 472.5 330" stroke="#332442" stroke-width="5"/></g><path d="M0 318Q170 268 330 306T640 296V400H0z" fill="#a5e08d"/><path d="M0 350Q200 316 400 342T640 336V400H0z" fill="#7fcf68"/><use href="#bip" x="196" y="196" width="104" height="175"/><use href="#bop" x="340" y="196" width="104" height="175"/><use href="#nuvolo" x="246" y="92" width="148" height="108"/><use href="#fiore" x="60" y="350" width="24" height="33" style="color:#ff8fb1"/><use href="#fiore" x="132" y="364" width="20" height="27" style="color:#fff"/><use href="#fiore" x="500" y="358" width="24" height="33" style="color:#b58cf0"/><use href="#fiore" x="574" y="346" width="20" height="27" style="color:#ff9f43"/></svg>
+    <div class="testo">
+      <h3>The rainbow recipe</h3>
+      <p>The rainbow has lost its colours! Bip, Bop and Nuvolo set off on a big journey to find all seven. A new chapter every Saturday.</p>
+      <p class="uscita"><b>The first chapter comes out on Saturday 2 January</b><span>Chapter 1: The grey morning</span></p>
+      <a class="btn yt" href="https://www.youtube.com/@CartonciniAllegri">Follow us on YouTube</a>
+    </div>
+  </section>
+  <!-- /film -->
+
+  <h2 class="titolo" id="cartoni">Our cartoons</h2>
+  <p class="audio">To hear English, open the video and choose <b>⚙ → Audio track → English</b>. The titles drawn in the pictures are in Italian.</p>
+  <div class="cartoni">
+    <article class="cartone">
+      <a class="schermo" href="https://www.youtube.com/shorts/Pm4T2eESVsw" data-video="Pm4T2eESVsw" aria-label="Watch Nuvolo and the snoring thunderstorm"><img src="/video/temporale-che-russa.jpg" width="540" height="960" loading="lazy" alt="Nuvolo and the snoring thunderstorm"><svg class="play" viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="2" width="60" height="44" rx="14" fill="#ff5d7d" stroke="#332442" stroke-width="4"/><path d="M26 14v20l17-10z" fill="#fff"/></svg></a>
+      <h3>Nuvolo and the snoring thunderstorm</h3>
+    </article>
+    <article class="cartone">
+      <a class="schermo" href="https://www.youtube.com/shorts/6Wta9NdJdx0" data-video="6Wta9NdJdx0" aria-label="Watch Bip and Bop and the ice cream that never melts"><img src="/video/gelato-che-non-si-scioglie.jpg" width="540" height="960" loading="lazy" alt="Bip and Bop and the ice cream that never melts"><svg class="play" viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="2" width="60" height="44" rx="14" fill="#ff5d7d" stroke="#332442" stroke-width="4"/><path d="M26 14v20l17-10z" fill="#fff"/></svg></a>
+      <h3>Bip and Bop and the ice cream that never melts</h3>
+    </article>
+  </div>
+  <a class="btn yt canale" href="https://www.youtube.com/@CartonciniAllegri">All cartoons on the YouTube channel</a>
+
+  <h2 class="titolo">Who do you want to meet?</h2>
+  <div class="amici">
+    <a class="amico" style="--c:#ffe9a8" href="/en/giochi/#memory"><div class="pic"><svg class="" style="--w:246" viewBox="0 0 246 276" aria-hidden="true"><use href="#calzino" width="246" height="276"/></svg></div><h3>Calzino</h3><p>Always looking for the twin</p><span>Play: Find the twin</span></a>
+    <a class="amico" style="--c:#c5e6ff" href="/en/giochi/#pioggia"><div class="pic"><svg class="" style="--w:290" viewBox="0 0 290 212" aria-hidden="true"><use href="#nuvolo" width="290" height="212"/></svg></div><h3>Nuvolo</h3><p>Makes the funniest things rain</p><span>Play: The messy rain</span></a>
+    <a class="amico" style="--c:#ffd9b0" href="/en/giochi/#gelato"><div class="pic"><svg class="" style="--w:208" viewBox="0 0 208 350" aria-hidden="true"><use href="#bip" width="208" height="350"/></svg><svg class="" style="--w:208" viewBox="0 0 208 350" aria-hidden="true"><use href="#bop" width="208" height="350"/></svg></div><h3>Bip and Bop</h3><p>Two clumsy robots in the kitchen</p><span>Play: The giant ice cream</span></a>
+    <a class="amico" style="--c:#ffcfdc" href="/en/giochi/#biscotto"><div class="pic"><svg class="" style="--w:168" viewBox="0 0 168 340" aria-hidden="true"><use href="#biscotto" width="168" height="340"/></svg></div><h3>The Cookie</h3><p>Runs away as soon as it leaves the oven</p><span>Play: Catch the cookie</span></a>
+  </div>
+
+
+  <footer>
+    <p>The colouring pages are free, for personal use.</p>
+  </footer>
+</main>
+<dialog class="cinema" aria-label="Cartoon"><button class="btn" type="button">Close</button></dialog>
+<script>
+// Il cartone si apre sopra la pagina; YouTube viene caricato solo dopo il tocco.
+(function () {
+  var cinema = document.querySelector('.cinema');
+  if (!cinema.showModal) return;
+  cinema.querySelector('button').onclick = function () { cinema.close(); };
+  cinema.addEventListener('click', function (e) { if (e.target === cinema) cinema.close(); });
+  cinema.addEventListener('close', function () { cinema.querySelector('iframe').remove(); });
+  document.querySelectorAll('[data-video]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&playsinline=1&rel=0&hl=en';
+      f.title = a.getAttribute('aria-label').replace('Watch ', '');
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      cinema.classList.toggle('largo', a.classList.contains('largo'));
+      cinema.appendChild(f);
+      cinema.showModal();
+    });
+  });
+})();
+</script>
+</body>
+</html>
