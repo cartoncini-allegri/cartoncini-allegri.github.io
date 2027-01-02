@@ -151,7 +151,18 @@ addEventListener('resize',size);
 function say(s){msg.dataset.it=s;msg.textContent=tr(s)}
 let draining=false,wary=0,caught=0;
 const WARY=300; // circa 5 secondi
-function respawn(){draining=false;m={x:NEST.x,y:NEST.y,dx:1};aim=null;belly=0;alarm=0;hit=null;safe=60}
+// bolle lasciate dalle punture: restano finché si resta nella stanza
+let bites=[],suck=null,scr=null,scrWait=0;
+const itchFloor=()=>Math.min(40,bites.length*6);
+function bump(){const k=suck;suck=null;if(!k||k.n<8)return;
+ const a=bites.length*2.4,x=k.s.x+Math.max(-10,Math.min(10,k.x-k.s.x))+Math.cos(a)*5,y=k.s.y+Math.max(-10,Math.min(10,k.y-k.s.y))+Math.sin(a)*5;
+ bites.push({x,y,born:t});if(bites.length>12)bites.shift();alarm=Math.min(100,alarm+10);if(!scr&&bites.length==1)scrWait=120}
+// il dormiente si gratta: solo animazione, non toglie vite
+function stepScratch(){if(scr){if(hit||++scr.t>170)scr=null;return}
+ if(!bites.length||hit||--scrWait>0)return;
+ const b=bites[Math.random()*bites.length|0],d=Math.abs(b.x-180)>40?-Math.sign(b.x-180):(b.x<180?-1:1);
+ scr={b,d,t:0};scrWait=Math.max(150,480-bites.length*40)+Math.random()*120|0}
+function respawn(){bump();draining=false;m={x:NEST.x,y:NEST.y,dx:1};aim=null;belly=0;alarm=0;hit=null;safe=60}
 // punta del becco: solo questa deve toccare il punto giallo
 const SC=.665,TIP={x:23,y:19},tip=()=>({x:m.x+m.dx*TIP.x*SC,y:m.y+TIP.y*SC});
 function save(){try{localStorage.setItem('zanzaraSave4',JSON.stringify({done,score,level,stars,lives,tut}))}catch(e){}}
@@ -161,7 +172,7 @@ const SLOTS=[{x:19,y:262,w:38,h:104,sx:72},{x:341,y:228,w:38,h:104,sx:288},{x:34
 const doors=()=>neighbours(houseOf(lvl),roomOf(lvl)).map((to,i)=>Object.assign({to},SLOTS[i]));
 const isDone=n=>done[houseOf(n)]>>roomOf(n)&1;
 let atNest=false;
-function setRoom(n){wary=0;caught=0;newTrap();newSong();lvl=n;nat=natOf(n);pts=0;smoke=[];wind=0;over=false;startScore=score;last2=null;intro=outro=0;card=0;trans=null;armed=false;
+function setRoom(n){bites=[];suck=null;scr=null;scrWait=0;wary=0;caught=0;newTrap();newSong();lvl=n;nat=natOf(n);pts=0;smoke=[];wind=0;over=false;startScore=score;last2=null;intro=outro=0;card=0;trans=null;armed=false;
  D=dreamer(n);SKIN=dreamSkin(n).map(c=>shade(c,D.tone));setSpots();respawn()}
 function head_(){lv.textContent=tr('Liv. '+level)+' · ⭐ '+stars;pl.textContent=tr('Punti')}
 // casa persa: si rifa' da capo con 3 vite
@@ -212,9 +223,11 @@ function step(){
  if(open){on=null;const near=doors().find(d=>Math.abs(m.x-d.x)<24&&Math.abs(m.y-d.y)<46);
   if(!near)armed=true;else if(armed&&t-open>30)through(near);return}
  const q=tip();on=SPOTS.find(s=>Math.hypot(q.x-s.x,q.y-s.y)<20)||null;
+ if(on&&belly<100){if(!suck||suck.s!=on){bump();suck={s:on,n:0}}suck.n++;suck.x=q.x;suck.y=q.y}else bump();
+ stepScratch();
  if(on&&belly<100){belly=Math.min(100,belly+.45);alarm=Math.min(100,alarm+(on.n=='naso'?.8:.55));
   if(on.n=='naso')belly=Math.min(100,belly+.25)}
- else alarm=Math.max(0,alarm-.25);
+ else alarm=Math.max(itchFloor(),alarm-.25);
  if(on&&belly<100&&t%20==0)sfx('glu');if(t%260==130&&!hit&&!wary&&alarm<60)sfx('russa');
  const home_=Math.hypot(m.x-NEST.x,m.y-NEST.y)<36;
  if(home_&&belly>=100&&!draining){draining=true;aim=null;last2=null;hit=null;sfx('scarico');say('La pancia si svuota nel nido…')}
@@ -226,7 +239,7 @@ function step(){
  atNest=home_;
  // da vigile ti colpisce appena ti vede pungere; da addormentato dipende dalla sveglia
  if(wary){caught=on&&!safe?caught+1:0;if(!hit&&caught>=18){caught=0;say('Ti ha vista!');attack()}}
- else{if(!hit&&!safe&&alarm>35&&Math.random()<(alarm-30)/2200)attack();
+ else{if(!hit&&!safe&&alarm>Math.max(35,itchFloor()+5)&&Math.random()<(alarm-30)/2200)attack();
   if(!hit&&alarm>=100)attack()}
  if(hit){hit.t++;
   if(hit.t==hit.warn){sfx(hit.k);
@@ -364,8 +377,23 @@ function swing(d){
   if(!h.ok)x+=Math.sin(h.t*1.1)*5*(1-p)}
  return{x,y,lift,sh}}
 const sides=()=>!hit?[]:hit.k=='due'?[-1,1]:[hit.side];
+const scratching=()=>!hit&&scr&&scr.t>=55;
+const footBite=()=>scr.b.y>S(180,420)[1]; // sui piedi si gratta con l'altro piede
+function drawBites(){for(const b of bites){const itch=scr&&scr.b==b&&scr.t<150,j=itch?Math.sin(t*1.7)*1.6:0,z=Math.min(1,(t-b.born)/18),r=6*(z+Math.sin(z*Math.PI)*.5);
+ if(r<=0)continue;oval(b.x+j,b.y+1,r*1.7,r*1.5,'#e0403040');oval(b.x+j,b.y,r,r*.85,rad(b.x+j-2,b.y-2,.5,r+1,'#ffc2b4','#e2655a','#a92f2c'));oval(b.x+j-2,b.y-2,1.4,1,'#ffffffcc');
+ if(itch&&scr.t<55)for(const d of[-1,1]){line([[b.x+d*10,b.y-5],[b.x+d*15,b.y-9]],'#e8352c',1.8);line([[b.x+d*11,b.y+2],[b.x+d*17,b.y+2]],'#e8352c',1.8)}}}
+// mano che va a grattare la bolla e torna a posto
+function drawScratch(){if(!scratching())return;const[s1,s2]=SKIN,{b,d}=scr,k=scr.t-55;
+ const p=ease(clamp(k<25?k/25:k>90?(115-k)/25:1)),rub=k>=25&&k<=90?Math.sin(k*.55)*9:0;
+ if(footBite()){const e=b.x<180?1:-1,rest=S(180+e*38,484),hip=S(180+e*30,430),x=mix(rest[0],b.x+e*13,p),y=mix(rest[1],b.y-5+rub,p),k_=D.k;
+  limb([[hip[0],hip[1]],[x,y]],s1,s2,18*k_);so(x,y,14*k_,19*k_,-e*.6*p);for(let i=0;i<5;i++)so(x+(i-2)*6*k_-e*8*p,y-19*k_+Math.abs(i-2)*2+e*(i-2)*3*p,4*k_,6*k_)}
+ else{const rest=S(180+d*106,346),sh=S(180+d*50,268),x=mix(rest[0],b.x+d*7+rub*.6,p),y=mix(rest[1],b.y-4+rub,p);
+ const ex=(sh[0]+x)/2+d*26,ey=(sh[1]+y)/2+12;
+ limb([[sh[0],sh[1]],[ex,ey]],shade(D.shirt,30),D.shirt,(D.fem?24:29)*D.k);limb([[ex,ey],[x,y]],s1,s2,17*D.k);
+ for(let i=0;i<4;i++)limb([[x+(i-1.5)*5,y+3],[x-d*9+(i-1.5)*5,y+13+(rub>0?2:0)]],s1,s2,5.5*D.k);so(x,y,12*D.k,11*D.k)}
+ if(k>=25&&k<=90)for(let i=0;i<3;i++)line([[b.x-d*(14+i*3),b.y-8+i*8],[b.x-d*(22+i*3),b.y-10+i*9]],'#ffffffcc',1.6)}
 function person(){
- const [s1,s2,s3]=SKIN,br=Math.sin(t*.045)*2,busy=sides();
+ const [s1,s2,s3]=SKIN,br=Math.sin(t*.045)*2,busy=scratching()&&!footBite()?sides().concat(scr.d):sides(),foot=scratching()&&footBite()?(scr.b.x<180?1:-1):0;
  const kid=D.k<.9,hk=kid?1.17:1;
  g.save();g.translate(180,150);g.scale(D.k,D.k);g.translate(-180,-150);
  // braccia a riposo (quella che colpisce si disegna dopo)
@@ -384,7 +412,7 @@ function person(){
  box(169,228,22,24,8,lin(169,0,191,0,s3,s1,s2));
  poly([[164,244-br],[180,266-br],[196,244-br],[190,240-br],[180,252-br],[170,240-br]],shade(D.shirt,45));line([[180,266-br],[180,338]],'#00000030',1.2);
  for(const y of[280,300,320]){oval(180,y,2.6,2.6,'#f4f0e6');edge(.7)}
- for(const[x,d]of[[142,-1],[218,1]]){limb([[x+(180-x)*.3,440],[x,478]],s1,s2,18);so(x,484,17,23);for(let i=0;i<5;i++){const big=i==2-d*2;so(x+(i-2)*7.2,463+Math.abs(i-2+d)*2.2,big?5:3.8,big?7.5:5.6)}}
+ for(const[x,d]of[[142,-1],[218,1]]){if(d==foot)continue;limb([[x+(180-x)*.3,440],[x,478]],s1,s2,18);so(x,484,17,23);for(let i=0;i<5;i++){const big=i==2-d*2;so(x+(i-2)*7.2,463+Math.abs(i-2+d)*2.2,big?5:3.8,big?7.5:5.6)}}
  if([2,3,4].includes(roomOf(lvl))){for(const d of[-1,1]){const x=180+d*38;limb([[180+d*30,356],[x+d*10,405],[x,462]],shade(D.cover,30),D.cover,44);line([[x-18,458],[x+18,458]],shade(D.cover,-45),6)}
   g.beginPath();g.roundRect(180-w+4,340,2*w-8,40,16);g.fillStyle=lin(0,340,0,380,shade(D.cover,20),shade(D.cover,-30));g.fill();edge();box(180-w+6,340,2*w-12,9,4,'#00000040')}
  else{
@@ -479,7 +507,7 @@ function splat(){const x=0,y=0,c=hit.t-hit.warn;g.save();g.translate(hit.x,hit.y
  oval(x,y,12,9,'#332b45');for(const d of[-1,1]){line([[x+d*3-3,y-6],[x+d*3+3,y]],'#fff',1.6);line([[x+d*3+3,y-6],[x+d*3-3,y]],'#fff',1.6)}
  for(let i=0;i<3;i++){const a=c*.15+i*2.09;g.fillStyle='#ffe45c';g.font='16px system-ui';g.fillText('★',x+Math.cos(a)*30,y-20+Math.sin(a)*8)}g.restore()}
 function room(){
- background();person();
+ background();person();drawBites();drawScratch();
  const c=FAM[houseOf(lvl)]+' · '+ROOMS[roomOf(lvl)];g.font='bold 11px system-ui';const w=g.measureText(c).width+14;box(292-w/2,120,w,18,9,'#000000a0');g.fillStyle='#fff';g.fillText(c,292,133);
  // nido
  oval(NEST.x+3,NEST.y+6,36,30,'#00000044');oval(NEST.x,NEST.y,34,30,rad(NEST.x-8,NEST.y-8,4,40,'#86ad52','#33542a'));
