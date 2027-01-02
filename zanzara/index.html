@@ -25,11 +25,11 @@ let EN=!(navigator.language||'it').toLowerCase().startsWith('it');
 try{const v=localStorage.getItem('zanzaraLang');if(v)EN=v=='en'}catch(e){}
 const DICT=Object.entries({
 'Tocca una casa per entrare':'Tap a house to get in','Casa ':'House ','CASA ':'HOUSE ',': entra dalla finestra':': fly in through the window',
-' già superata: scegli una porta':' already cleared: pick a door',' pance piene al nido. Attenta: ':' full bellies to the nest. Watch out: ',
+' già superata: scegli una porta':' already cleared: pick a door',': riempi il nido. Attenta: ':': fill the nest. Watch out: ','Nel nido: ':'In the nest: ','Porta il sangue al nido quando vuoi':'Take the blood to the nest whenever you like',
 ' conquistata!':' conquered!','Porte aperte! Volaci dentro per cambiare stanza':'Doors open! Fly into one to change room',
 'Tocca per riprovare la stanza':'Tap to try again','Vite finite: tocca per rifare la casa':'No lives left: tap to redo the house','Tocca per rifare la casa':'Tap to redo the house',
 'La pancia si svuota nel nido…':'Your belly is emptying into the nest…','Pancia consegnata! ':'Delivered! ',' di ':' of ',
-'Il nido si apre solo a pancia piena':'The nest only takes a full belly','Ti ha vista!':'They saw you!',' Ti restano vite: ':' Lives left: ',
+'Ti ha vista!':'They saw you!',' Ti restano vite: ':' Lives left: ',
 'Spiaccicata da ':'Squashed by ',' Vite: ':' Lives: ','Libera!':'Free!','Incollata alla carta moschicida!':'Stuck on the flypaper!','Incollata!':'Stuck!',
 'Fulminata dalla lampada!':'Zapped by the lamp!','Mangiata dalla rana!':'Eaten by the frog!','CRA!':'RIBBIT!',
 'spirale antizanzare':'mosquito coil','ventilatore':'fan','carta moschicida':'flypaper','lampada fulminante':'bug zapper','rana affamata':'hungry frog',
@@ -180,7 +180,7 @@ function lostHouse(){done[houseOf(lvl)]=0;lives=3;save()}
 function award(){const prize=level+lives;stars+=prize;reward={level,prize,lives};level=Math.min(NH,level+1);done=Array(NH).fill(0);lives=3;save();sfx('casa');sendScore()}
 function toMap(){if(lives<=0)lostHouse();if(houses()>=level){award();card=0}head_();newSong();newTrap();card=1;intro=outro=0;trans=null;over=false;hit=null;aim=null;last2=null;smoke=[];say('Tocca una casa per entrare')}
 function enter(h){setRoom(h*5+h%5);intro=1;t=0;say('Casa '+FAM[h]+': entra dalla finestra')}
-function welcome(){open=isDone(lvl)?t||1:0;say(open?ROOMS[roomOf(lvl)]+' già superata: scegli una porta':ROOMS[roomOf(lvl)]+': '+(goalOf(lvl)>100?goalOf(lvl)/100+' pance piene':'1 pancia piena')+' al nido. Attenta: '+TRAPNAME[roomOf(lvl)])}
+function welcome(){open=isDone(lvl)?t||1:0;say(open?ROOMS[roomOf(lvl)]+' già superata: scegli una porta':ROOMS[roomOf(lvl)]+': riempi il nido. Attenta: '+TRAPNAME[roomOf(lvl)])}
 function start(){intro=0;outro=0;t=0;respawn();welcome()}
 function cleared(){wary=0;caught=0;done[houseOf(lvl)]|=1<<roomOf(lvl);save();hit=null;belly=0;alarm=0;smoke=[];wind=0;on=null;
  if(done[houseOf(lvl)]==fullMask(houseOf(lvl))){tut=true;save();sfx('casa');outro=1;aim=null;last2=null;from={x:m.x,y:m.y};say('Casa '+FAM[houseOf(lvl)]+' conquistata!')}
@@ -208,7 +208,7 @@ addEventListener('pointermove',e=>{if(!last2||e.pointerId!=last2.id||over||card|
  last2.x=e.clientX;last2.y=e.clientY});
 addEventListener('pointerup',()=>last2=null);addEventListener('pointercancel',()=>last2=null);
 function attack(){
- const k=D.w[pts>=30&&Math.random()<.4?1:0];
+ const k=D.w[pts>=100&&Math.random()<.4?1:0];
  sfx('sveglia');sfx('arma');hit={x:m.x,y:m.y,r:WP[k].r,k,side:m.x<180?-1:1,t:0,warn:Math.round(64-nat*3-(level-1)*1.4)}}
 function step(){
  if(ranking)return;
@@ -230,12 +230,12 @@ function step(){
  else alarm=Math.max(itchFloor(),alarm-.25);
  if(on&&belly<100&&t%20==0)sfx('glu');if(t%260==130&&!hit&&!wary&&alarm<60)sfx('russa');
  const home_=Math.hypot(m.x-NEST.x,m.y-NEST.y)<36;
- if(home_&&belly>=100&&!draining){draining=true;aim=null;last2=null;hit=null;sfx('scarico');say('La pancia si svuota nel nido…')}
+ if(home_&&belly>=1&&!draining){draining=true;aim=null;last2=null;hit=null;sfx('scarico');say('La pancia si svuota nel nido…')}
  if(draining){aim=null;hit=null;safe=Math.max(safe,40);m.x+=(NEST.x+20-m.x)*.15;m.y+=(NEST.y-24-m.y)*.15;m.dx=-1;
-  belly=Math.max(0,belly-1.25);if(t%10==0)sfx('goccia');
-  if(!belly){draining=false;score+=100;pts+=100;sc.textContent=score;head_();sfx('nido');say('Pancia consegnata! '+pts/100+' di '+goalOf(lvl)/100);
+  const goal=goalOf(lvl),d=Math.min(belly,1.25,goal-pts),was=Math.floor(pts);belly-=d;pts+=d;if(pts>goal-.01)pts=goal;if(belly<.01||pts>=goal)belly=0;
+  const got=Math.floor(pts)-was;if(got){score+=got;sc.textContent=score;head_()}if(t%10==0)sfx('goccia');
+  if(!belly){draining=false;sfx('nido');say('Nel nido: '+Math.floor(pts/goal*100)+'%');
    if(score>rec){rec=score;rc.textContent=rec;try{localStorage.setItem('zanzaraRec',rec)}catch(e){}}if(pts>=goalOf(lvl)){atNest=true;cleared();return}}}
- else if(home_&&belly>0&&belly<100&&!atNest){sfx('vuoto');say('Il nido si apre solo a pancia piena')}
  atNest=home_;
  // da vigile ti colpisce appena ti vede pungere; da addormentato dipende dalla sveglia
  if(wary){caught=on&&!safe?caught+1:0;if(!hit&&caught>=18){caught=0;say('Ti ha vista!');attack()}}
@@ -611,19 +611,18 @@ function journey(){
  else if(level==1&&!tut){const l=LOT(0),a=Math.sin(t*.1)*5;box(30,182+a,230,26,13,'#ffd54a');g.fillStyle='#14213d';g.font='bold 12px system-ui';g.textAlign='center';g.fillText('Tocca la casa per entrare',145,199+a);tri([l.x+46,182+a],[l.x+66,182+a],[l.x+56,168+a],'#ffd54a')}}
 // guida al primo livello
 function guide(){if(level!=1||tut||over)return;
- const msg_=open?'Vola dentro una porta':draining?'Resta ferma: consegni il sangue al nido':hit&&hit.t<hit.warn?'Scappa dal cerchio rosso!':wary?'Occhi aperti: aspetta che si riaddormenti':belly>=100?'Piena! Torna al nido, in alto a sinistra':on?'Bene! Resta lì, la pancia si riempie':'Trascina il dito: becco sul cerchio giallo';
+ const msg_=open?'Vola dentro una porta':draining?'Resta ferma: consegni il sangue al nido':hit&&hit.t<hit.warn?'Scappa dal cerchio rosso!':wary?'Occhi aperti: aspetta che si riaddormenti':belly>=100?'Piena! Torna al nido, in alto a sinistra':on?'Bene! Resta lì, la pancia si riempie':belly>=1?'Porta il sangue al nido quando vuoi':'Trascina il dito: becco sul cerchio giallo';
  g.font='bold 12px system-ui';g.textAlign='center';const w=g.measureText(msg_).width+22;box(180-w/2,512,w,22,11,'#ffd54a');g.fillStyle='#14213d';g.fillText(msg_,180,527)}
 // ---------- porte ----------
 const RCOL=[['#5a4a8a','#b89ad0'],['#a86a4a','#e8c89a'],['#4a8a8a','#c8e8d8'],['#6a4a30','#c8a878'],['#4a9ad0','#7ac05a']];
 function nestGauge(){
- const{x,y}=NEST,goal=goalOf(lvl),v=open?1:clamp((pts+(draining?100-belly:0))/goal),full=v>=1;
+ const{x,y}=NEST,goal=goalOf(lvl),v=open?1:clamp(pts/goal),full=v>=1;
  // pozza che sale dentro il nido
  if(v>0){g.save();g.beginPath();g.ellipse(x,y,16,13,0,0,7);g.clip();const lv=y+13-26*v;box(x-18,lv,36,y+15-lv,0,full?'#3fc45a':'#e0243a');line([[x-18,lv],[x+18,lv+Math.sin(t*.15)]],'#ffffff99',1.5);g.restore()}
- // anello con una tacca per ogni pancia richiesta
+ // anello di riempimento
  g.lineWidth=5;g.strokeStyle='#00000088';g.beginPath();g.arc(x,y,37,0,7);g.stroke();
  if(v>0){g.strokeStyle=full?'#6ee77a':'#ff4a5c';g.beginPath();g.arc(x,y,37,-Math.PI/2,-Math.PI/2+Math.PI*2*v);g.stroke()}
- const n=goal/100;if(n>1)for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*Math.PI*2;line([[x+Math.cos(a)*34,y+Math.sin(a)*34],[x+Math.cos(a)*40,y+Math.sin(a)*40]],'#fff',2)}
- const label=full?'PIENO ✓':Math.round(v*100)+'%';box(x-31,y+59,62,16,8,full?'#2fa84a':'#000000b0');g.fillStyle='#fff';g.font='bold 11px system-ui';g.textAlign='center';g.fillText(label,x,y+71)}
+ const label=full?'PIENO ✓':Math.floor(v*100)+'%';box(x-31,y+59,62,16,8,full?'#2fa84a':'#000000b0');g.fillStyle='#fff';g.font='bold 11px system-ui';g.textAlign='center';g.fillText(label,x,y+71)}
 // gocce dalla pancia al nido
 function drops(){if(!draining)return;for(let i=0;i<5;i++){const k=(t*.04+i/5)%1,x=mix(m.x-m.dx*10,NEST.x,k),y=mix(m.y+6,NEST.y,k*k);oval(x,y,3.2-k,4-k,'#e0243a');oval(x-1,y-1,1,1,'#ffffffaa')}}
 function drawDoors(){
